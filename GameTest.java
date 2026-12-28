@@ -1,10 +1,7 @@
 public class GameTest {
 
-	public static void testGame(double fgTeam1, double fgTeam2,
-                            int possessions, int expectedScore1,
-                            int expectedScore2) {
-		Team team1 = new Team("Team 1", fgTeam1);
-		Team team2 = new Team("Team 2", fgTeam2);
+	public static void testGame(Team team1, Team team2, int possessions,
+								int expectedScore1, int expectedScore2) {
 		Game gametest = new Game(team1, team2, possessions);
 
 		gametest.simulateGame();
@@ -20,9 +17,18 @@ public class GameTest {
 		}
 	}
 
+
+	
 	public static void main(String[] args) {
-		testGame(1.0, 0.0, 100, 200, 0);
-		testGame(0.0, 1.0, 75, 0, 150);
-		testGame(1.0, 1.0, 0, 0, 0);
+
+		Team perfectTwos = new Team("Perfect Twos", 1.0, 0.0, 0.0);
+	Team perfectThrees = new Team("Perfect Threes", 0.0, 1.0, 1.0);
+	Team alwaysMiss = new Team("Rudy Gobert", 0.0, 0.0, 0.5);
+
+		testGame(perfectTwos, perfectThrees, 100, 200, 300);
+		testGame(alwaysMiss, perfectTwos, 75, 0, 150);
+		testGame(perfectTwos, perfectThrees, 0, 0, 0);
+		testGame(perfectThrees, alwaysMiss, 50, 150, 0);
+		testGame(perfectTwos, perfectThrees, 1, 2, 3);
 	}
 }

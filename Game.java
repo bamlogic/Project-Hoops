@@ -12,23 +12,28 @@ public class Game {
 	this.possessionsPerTeam = possessionsPerTeam;
 	}
 
+// getter
+	public Team getTeam1() {
+		return team1;
+	}
+	public Team getTeam2() {
+		return team2;
+	}
+
 	private void simulatePossession(Team offense) {
 		double shotSelection = Math.random();
 		double shotRoll = Math.random();
 
 		if (shotSelection < offense.getThreePointTendency()) {
-			if (shotRoll < offense.getThreePointPercentage())
-				offense.addPoints(3);
+			offense.recordThreePointAttempt(shotRoll < offense.getThreePointPercentage());
 		} else {
-			if (shotRoll < offense.getTwoPointPercentage()) {
-				offense.addPoints(2);
-			}
+			offense.recordTwoPointAttempt(shotRoll < offense.getTwoPointPercentage());
 		}
 	}
 
 	public void simulateGame() {
-		team1.resetScore();
-		team2.resetScore();
+		team1.resetGameStats();
+		team2.resetGameStats();
 		for (int i = 0; i < possessionsPerTeam; i++) {
 			simulatePossession(team1);
 			simulatePossession(team2);

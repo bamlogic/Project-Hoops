@@ -1,7 +1,7 @@
 public class Team {
 
 	private String teamName;
-	private int score;
+	private BoxScore boxScore;
 	private double threePointTendency;
 	private double twoPointPercentage;
 	private double threePointPercentage;
@@ -9,7 +9,7 @@ public class Team {
 	public Team(String teamName, double twoPointPercentage, 
 				double threePointPercentage, double threePointTendency) {
 		this.teamName = teamName;
-		this.score = 0;
+		this.boxScore = new BoxScore();
 		this.twoPointPercentage = twoPointPercentage;
 		this.threePointPercentage = threePointPercentage;
 		this.threePointTendency = threePointTendency;
@@ -21,11 +21,27 @@ public class Team {
 	}
 
 	public int getScore() {
-		return score;
+		return boxScore.getTotalPoints();
+	}
+
+	public int getTwoPointsMade(){
+		return boxScore.getTwoPointsMade();
+	}
+
+	public int getTwoPointsAttempted() {
+		return boxScore.getTwoPointsAttempted();
 	}
 
 	public double getTwoPointPercentage() {
 		return twoPointPercentage;
+	}
+
+	public int getThreePointsMade() {
+		return boxScore.getThreePointsMade();
+	}
+
+	public int getThreePointsAttempted() {
+		return boxScore.getThreePointsAttempted();
 	}
 
 	public double getThreePointPercentage() {
@@ -36,13 +52,37 @@ public class Team {
 		return threePointTendency;
 	}
 
-	// updaters
-
-	public void addPoints(int points) {
-		score += points;
+	public int getFieldGoalsMade() {
+		return boxScore.getFieldGoalsMade();
 	}
 
-	public void resetScore() {
-		score = 0;
+	public int getFieldGoalsAttempted() {
+		return boxScore.getFieldGoalsAttempted();
+	}
+
+	public double getGameFieldGoalPercentage() {
+		return boxScore.getFieldGoalPercentage();
+	}
+
+	public double getGameTwoPointPercentage() {
+		return boxScore.getTwoPointPercentage();
+	}
+
+	public double getGameThreePointPercentage() {
+		return boxScore.getThreePointPercentage();
+	}
+
+	// updaters
+
+	public void resetGameStats() {
+		boxScore = new BoxScore();
+	}
+
+	public void recordTwoPointAttempt(boolean made) {
+		boxScore.recordTwoPointAttempt(made);
+	}
+
+	public void recordThreePointAttempt(boolean made) {
+		boxScore.recordThreePointAttempt(made);
 	}
 } 
