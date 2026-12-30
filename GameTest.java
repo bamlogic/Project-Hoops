@@ -6,6 +6,9 @@ public class GameTest {
 
 		gametest.simulateGame();
 
+		checkPossesions(team1, possessions);
+		checkPossesions(team2, possessions);
+
 		if (team1.getScore() == expectedScore1 && 
 			team2.getScore() == expectedScore2) {
 			System.out.println("PASS");
@@ -17,14 +20,27 @@ public class GameTest {
 		}
 	}
 
+	private static void checkPossesions(Team team, int expectedPossesions) {
+		int possessions = team.getFieldGoalsAttempted() + team.getTurnovers() - team.getOffensiveRebounds();
+		if (possessions != expectedPossesions) {
+			System.out.println("FAIL");
+			System.out.println("Expected Possessions: " + expectedPossesions);
+			System.out.println("Actual Possessions: " + possessions);
+		} else {
+			System.out.println("PASS");
+		}
+	}
+
 
 	
 	public static void main(String[] args) {
 
-		Team perfectTwos = new Team("Perfect Twos", 1.0, 0.0, 0.0, 0.0);
-		Team perfectThrees = new Team("Perfect Threes", 0.0, 1.0, 1.0, 0.0);
-		Team alwaysMiss = new Team("Rudy Gobert", 0.0, 0.0, 0.5, 0.0);
-		Team alwaysTurnover = new Team("Always Turnover", 1.0, 1.0, 0.5, 1.0);
+		Team perfectTwos = new Team("Perfect Twos", 1.0, 0.0, 0.0, 0.0, 0.0);
+		Team perfectThrees = new Team("Perfect Threes", 0.0, 1.0, 1.0, 0.0, 0.0);
+		Team alwaysMiss = new Team("Rudy Gobert", 0.0, 0.0, 0.5, 0.0, 0.0);
+		Team alwaysTurnover = new Team("Always Turnover", 1.0, 1.0, 0.5, 1.0, 0.0);
+		Team reboundTest = new Team("Rebound Test", 0.0, 0.0, 0.5, 0.0, 0.50);
+		Team guaranteedRebounds = new Team("Guaranteed Rebounds", 0.50, 0.0, 0.0, 0.0, 1.0);
 
 		testGame(perfectTwos, perfectThrees, 100, 200, 300);
 		testGame(alwaysMiss, perfectTwos, 75, 0, 150);
@@ -32,12 +48,18 @@ public class GameTest {
 		testGame(perfectThrees, alwaysMiss, 50, 150, 0);
 		testGame(perfectTwos, perfectThrees, 1, 2, 3);
 		testGame(alwaysTurnover, perfectThrees, 100, 0, 300);
+		testGame(reboundTest, perfectTwos, 100, 0, 200);
+		testGame(guaranteedRebounds, perfectThrees, 100, 200, 300);
+	
+		try { 
+			Team infiniteRebounds = new Team(
+				"Infinite Rebounds", 0.0, 0.0, 0.5, 0.0, 1.0);
 
-		if(alwaysTurnover.getTurnovers() +
-		 alwaysTurnover.getFieldGoalsAttempted() == 100) {
-			System.out.println("PASS");
-		} else {
-			System.out.println("FAIL");
+			System.out.println("FAIL - Invalid team accepted");
+
+		} catch (IllegalArgumentException e ) {
+			System.out.println("PASS - Invalid team rejected");
 		}
+
 	}
 }

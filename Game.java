@@ -29,15 +29,34 @@ public class Game {
 			return;
 		}
 
+
+		boolean offensiveRebound;
+
+		do {
+
 		double shotSelection = Math.random();
 		double shotRoll = Math.random();
 
-		if (shotSelection < offense.getThreePointTendency()) {
-			offense.recordThreePointAttempt(shotRoll < offense.getThreePointPercentage());
-		} else {
-			offense.recordTwoPointAttempt(shotRoll < offense.getTwoPointPercentage());
+		boolean made;
+
+			if (shotSelection < offense.getThreePointTendency()) {
+   		 	made = shotRoll < offense.getThreePointPercentage();
+    		offense.recordThreePointAttempt(made);
+			} else {
+			made = shotRoll < offense.getTwoPointPercentage();
+    		offense.recordTwoPointAttempt(made);
+			}
+
+	
+		offensiveRebound = !made && Math.random() < offense.getOrebProbability();
+
+		if (offensiveRebound) {
+		offense.recordOffensiveRebound();
 		}
+
+		} while (offensiveRebound);
 	}
+		
 
 	public void simulateGame() {
 		team1.resetGameStats();

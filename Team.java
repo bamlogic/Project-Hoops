@@ -6,16 +6,28 @@ public class Team {
 	private double twoPointPercentage;
 	private double threePointPercentage;
 	private double turnoverProbability;
+	private double orebProbability;
 
 
 	public Team(String teamName, double twoPointPercentage, 
-				double threePointPercentage, double threePointTendency, double turnoverProbability) {
+				double threePointPercentage, double threePointTendency, double turnoverProbability, double orebProbability) {
 		this.teamName = teamName;
 		this.boxScore = new BoxScore();
 		this.twoPointPercentage = twoPointPercentage;
 		this.threePointPercentage = threePointPercentage;
 		this.threePointTendency = threePointTendency;
 		this.turnoverProbability = turnoverProbability;
+		this.orebProbability = orebProbability;
+
+		boolean canMakeTwo = twoPointPercentage > 0 && threePointTendency < 1.0;
+		boolean canMakeThree = threePointPercentage > 0 && threePointTendency > 0;
+
+		if (!canMakeTwo && !canMakeThree && orebProbability >= 1.0 && turnoverProbability < 1.0) {
+			throw new IllegalArgumentException(
+				"Invalid team configuration: infinite possession possible");
+		}
+
+
 	}
 
 	// getters
@@ -83,6 +95,14 @@ public class Team {
 		return boxScore.getTurnovers();
 	}
 
+	public double getOrebProbability() {
+		return orebProbability;
+	}
+
+	public int getOffensiveRebounds () {
+		return boxScore.getOffensiveRebounds();
+	}
+
 
 
 	// updaters
@@ -101,5 +121,9 @@ public class Team {
 
 	public void recordTurnover() {
 		boxScore.recordTurnover();
+	}
+
+	public void recordOffensiveRebound() {
+		boxScore.recordOffensiveRebound();
 	}
 } 
