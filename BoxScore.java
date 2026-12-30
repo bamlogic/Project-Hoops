@@ -4,6 +4,7 @@ public class BoxScore {
 	private int threePointsMade;
 	private int twoPointsAttempted;
 	private int threePointsAttempted;
+	private int turnoversCommitted;
 
 	//getters
 	public int getTwoPointsMade() {
@@ -22,7 +23,12 @@ public class BoxScore {
 		return threePointsAttempted;
 	}
 
+	public int getTurnovers() {
+		return turnoversCommitted;
+	}
+
 		//derived getters
+
 
 	public int getFieldGoalsMade() {
 		return twoPointsMade + threePointsMade;
@@ -58,6 +64,10 @@ public class BoxScore {
 	}
 
 	//recorder
+
+	public void recordTurnover() {
+		turnoversCommitted++;
+	}
 
 	public void recordTwoPointAttempt(boolean made) {
    		twoPointsAttempted++;

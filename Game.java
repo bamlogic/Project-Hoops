@@ -21,6 +21,14 @@ public class Game {
 	}
 
 	private void simulatePossession(Team offense) {
+		
+		double turnoverRoll = Math.random();
+
+		if (turnoverRoll < offense.getTurnoverProbability()) {
+			offense.recordTurnover();
+			return;
+		}
+
 		double shotSelection = Math.random();
 		double shotRoll = Math.random();
 

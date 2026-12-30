@@ -33,6 +33,7 @@ public class BoxScorePrinter {
 		printRow("3PT%", 
 					String.format("%.1f%%", team1.getGameThreePointPercentage()),
 					String.format("%.1f%%", team2.getGameThreePointPercentage()));
+		printRow("TOV", String.valueOf(team1.getTurnovers()), String.valueOf(team2.getTurnovers()));
 		System.out.println("-------------------------------------------------");
 		if(winner == null) {
 			System.out.println("Tie Game");

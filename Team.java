@@ -5,14 +5,17 @@ public class Team {
 	private double threePointTendency;
 	private double twoPointPercentage;
 	private double threePointPercentage;
+	private double turnoverProbability;
+
 
 	public Team(String teamName, double twoPointPercentage, 
-				double threePointPercentage, double threePointTendency) {
+				double threePointPercentage, double threePointTendency, double turnoverProbability) {
 		this.teamName = teamName;
 		this.boxScore = new BoxScore();
 		this.twoPointPercentage = twoPointPercentage;
 		this.threePointPercentage = threePointPercentage;
 		this.threePointTendency = threePointTendency;
+		this.turnoverProbability = turnoverProbability;
 	}
 
 	// getters
@@ -72,6 +75,16 @@ public class Team {
 		return boxScore.getThreePointPercentage();
 	}
 
+	public double getTurnoverProbability() {
+		return turnoverProbability;
+	}
+
+	public int getTurnovers() {
+		return boxScore.getTurnovers();
+	}
+
+
+
 	// updaters
 
 	public void resetGameStats() {
@@ -84,5 +97,9 @@ public class Team {
 
 	public void recordThreePointAttempt(boolean made) {
 		boxScore.recordThreePointAttempt(made);
+	}
+
+	public void recordTurnover() {
+		boxScore.recordTurnover();
 	}
 } 
