@@ -22,4 +22,14 @@ public class TestUtils {
 		}
 
 	}
+
+	public static void checkLong(String testName, long actual, long expected) {
+		if (actual == expected) {
+			System.out.println("PASS - " + testName);
+		} else {
+			System.out.println("Fail - " + testName);
+			System.out.println("Expected: " + expected);
+			System.out.println("Actual: " + actual);
+		}
+	}
 }

@@ -1,5 +1,7 @@
 public class ExpectedValue {
 
+	
+
 	public static double calculateMakeProbability(Team team) {
 		double threePointTendency = team.getThreePointTendency();
 		double twoPointTendency = 1.0 - threePointTendency;

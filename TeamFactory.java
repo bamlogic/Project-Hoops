@@ -1,6 +1,6 @@
 public class TeamFactory {
 
-	//Team(name, 2PT%, 3PT%, 3PT Tendancy, Turnover%, OREB%)
+	//Team(name, 2PT%, 3PT%, 3PT Tendency, Turnover%, OREB%)
 	public static Team createHeat() {
 		return new Team("Heat", 0.55, 0.36, 0.40, 0.10, 0.12);
 	}

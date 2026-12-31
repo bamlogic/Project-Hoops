@@ -1,3 +1,6 @@
+/**
+ * Individual game statistics
+ */
 public class BoxScore {
 
 	private int twoPointsMade;
