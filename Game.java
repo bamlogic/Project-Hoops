@@ -20,6 +20,20 @@ public class Game {
 		return team2;
 	}
 
+
+	private boolean simulateFreeThrows(Team offense, int attempts) {
+			boolean lastMade = false;
+
+		for (int i = 0; i < attempts; i++) {
+			double shotRoll = Math.random();
+			lastMade = shotRoll < offense.getFreeThrowPercentage();
+
+			offense.recordFreeThrowAttempt(lastMade);
+
+		} 
+			return lastMade;
+	}
+
 	private void simulatePossession(Team offense) {
 		
 		double turnoverRoll = Math.random();
@@ -36,19 +50,47 @@ public class Game {
 
 		double shotSelection = Math.random();
 		double shotRoll = Math.random();
+		double foulRoll = Math.random();
 
 		boolean made;
+		boolean fouled;
+		int shotValue;
 
 			if (shotSelection < offense.getThreePointTendency()) {
-   		 	made = shotRoll < offense.getThreePointPercentage();
-    		offense.recordThreePointAttempt(made);
-			} else {
-			made = shotRoll < offense.getTwoPointPercentage();
-    		offense.recordTwoPointAttempt(made);
+				shotValue = 3;
+   		 		made = shotRoll < offense.getThreePointPercentage();
+    			fouled = foulRoll < offense.getThreePointFoulProbability();
+				} else {
+				shotValue = 2;
+				made = shotRoll < offense.getTwoPointPercentage();
+				fouled = foulRoll < offense.getTwoPointFoulProbability();
+			}
+
+			if(made || !fouled) {
+				if(shotValue == 3) {
+					offense.recordThreePointAttempt(made);
+				} else {
+					offense.recordTwoPointAttempt(made);
+				}
+			}
+
+		boolean lastShotMade = made;
+
+			if(fouled) {
+				int freeThrowAttempts;
+
+				if (made) {
+					freeThrowAttempts = 1;
+				} else {
+					freeThrowAttempts = shotValue;
+					offense.recordMissedShotFoulTrip();
+				}
+
+				lastShotMade = simulateFreeThrows(offense, freeThrowAttempts);
 			}
 
 	
-		offensiveRebound = !made && Math.random() < offense.getOrebProbability();
+		offensiveRebound = !lastShotMade && Math.random() < offense.getOrebProbability();
 
 		if (offensiveRebound) {
 		offense.recordOffensiveRebound();

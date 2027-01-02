@@ -33,6 +33,11 @@ public class BoxScorePrinter {
 		printRow("3PT%", 
 					String.format("%.1f%%", team1.getGameThreePointPercentage()),
 					String.format("%.1f%%", team2.getGameThreePointPercentage()));
+		printRow("FT", team1.getFreeThrowsMade() + "/" + team1.getFreeThrowsAttempted(),
+					team2.getFreeThrowsMade() + "/" + team2.getFreeThrowsAttempted());
+		printRow("FT%", 
+					String.format("%.1f%%", team1.getGameFreeThrowPercentage()),
+					String.format("%.1f%%", team2.getGameFreeThrowPercentage()));
 		printRow("TOV", String.valueOf(team1.getTurnovers()), String.valueOf(team2.getTurnovers()));
 		printRow("OREB", String.valueOf(team1.getOffensiveRebounds()), String.valueOf(team2.getOffensiveRebounds()));
 		System.out.println("-------------------------------------------------");

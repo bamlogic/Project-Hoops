@@ -21,7 +21,7 @@ public class GameTest {
 	}
 
 	private static void checkPossesions(Team team, int expectedPossesions) {
-		int possessions = team.getFieldGoalsAttempted() + team.getTurnovers() - team.getOffensiveRebounds();
+		int possessions = team.getFieldGoalsAttempted() + team.getTurnovers() + team.getMissedShotFoulTrips() - team.getOffensiveRebounds();
 		if (possessions != expectedPossesions) {
 			System.out.println("FAIL");
 			System.out.println("Expected Possessions: " + expectedPossesions);
@@ -41,6 +41,8 @@ public class GameTest {
 		Team alwaysTurnover = new Team("Always Turnover", 1.0, 1.0, 0.5, 1.0, 0.0);
 		Team reboundTest = new Team("Rebound Test", 0.0, 0.0, 0.5, 0.0, 0.50);
 		Team guaranteedRebounds = new Team("Guaranteed Rebounds", 0.50, 0.0, 0.0, 0.0, 1.0);
+		Team alwaysFouled = new Team("Always Fouled", 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 1.0, 0.0);
+		Team alwaysAndOne = new Team("Always And One", 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 1.0, 0.0);
 
 		testGame(perfectTwos, perfectThrees, 100, 200, 300);
 		testGame(alwaysMiss, perfectTwos, 75, 0, 150);
@@ -50,6 +52,19 @@ public class GameTest {
 		testGame(alwaysTurnover, perfectThrees, 100, 0, 300);
 		testGame(reboundTest, perfectTwos, 100, 0, 200);
 		testGame(guaranteedRebounds, perfectThrees, 100, 200, 300);
+		testGame(alwaysFouled, perfectTwos, 100, 200, 200);
+		testGame(alwaysAndOne, perfectThrees, 100, 300, 300);
+
+		TestUtils.checkInt("FGA", alwaysFouled.getFieldGoalsAttempted(), 0);
+		TestUtils.checkInt("FTA", alwaysFouled.getFreeThrowsAttempted(), 200);
+		TestUtils.checkInt("FTM", alwaysFouled.getFreeThrowsMade(), 200);
+		TestUtils.checkInt("Missed Shot Foul Trips", alwaysFouled.getMissedShotFoulTrips(), 100);
+
+		TestUtils.checkInt("FGA", alwaysAndOne.getFieldGoalsAttempted(), 100);
+		TestUtils.checkInt("FGM", alwaysAndOne.getFieldGoalsMade(), 100);
+		TestUtils.checkInt("FTA", alwaysAndOne.getFreeThrowsAttempted(), 100);
+		TestUtils.checkInt("FTM", alwaysAndOne.getFreeThrowsMade(), 100);
+		TestUtils.checkInt("Missed Shot Foul Trips", alwaysAndOne.getMissedShotFoulTrips(), 0);
 	
 		try { 
 			Team infiniteRebounds = new Team(
@@ -61,5 +76,24 @@ public class GameTest {
 			System.out.println("PASS - Invalid team rejected");
 		}
 
+		try { 
+			Team infiniteAndOnes = new Team(
+				"Infinite Rebounds", 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 0.0);
+
+			System.out.println("FAIL - Infinte and-ones accepted");
+
+		} catch (IllegalArgumentException e ) {
+			System.out.println("PASS - Infinite and-ones rejected");
+		}
+
+		try { 
+			Team freeThrowsOnly = new Team(
+				"Infinite FTS", 0.0, 0.0, 0.0, 0.0, 1.0, 1.0, 1.0, 0.0);
+
+			System.out.println("PASS - Free throw accepted");
+
+		} catch (IllegalArgumentException e ) {
+			System.out.println("FAIL - Freethrow team rejected");
+		}
 	}
 }

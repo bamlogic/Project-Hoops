@@ -9,6 +9,9 @@ public class BoxScore {
 	private int threePointsAttempted;
 	private int turnoversCommitted;
 	private int offensiveRebounds;
+	private int freeThrowsMade;
+	private int freeThrowsAttempted;
+	private int missedShotFoulTrips;
 
 	//getters
 	public int getTwoPointsMade() {
@@ -25,6 +28,18 @@ public class BoxScore {
 	
 	public int getThreePointsAttempted() {
 		return threePointsAttempted;
+	}
+
+	public int getFreeThrowsMade() {
+		return freeThrowsMade;
+	}
+
+	public int getFreeThrowsAttempted() {
+		return freeThrowsAttempted;
+	}
+
+	public int getMissedShotFoulTrips() {
+		return missedShotFoulTrips;
 	}
 
 	public int getTurnovers() {
@@ -47,7 +62,7 @@ public class BoxScore {
 	}
 
 	public int getTotalPoints() {
-		return (twoPointsMade * 2)  + (threePointsMade * 3);
+		return (twoPointsMade * 2)  + (threePointsMade * 3) + freeThrowsMade;
 	}
 
 	public double getFieldGoalPercentage() {
@@ -71,6 +86,13 @@ public class BoxScore {
 		return ((double) getThreePointsMade() / getThreePointsAttempted()) * 100;
 	}
 
+	public double getFreeThrowPercentage() {
+		if (getFreeThrowsAttempted() == 0) {
+			return 0.0;
+		}
+		return ((double) getFreeThrowsMade() / getFreeThrowsAttempted()) * 100;
+	}
+
 	//recorder
 
 	public void recordTurnover() {
@@ -91,6 +113,18 @@ public class BoxScore {
 		if(made) {
 			threePointsMade++;
 		}	
+	}
+
+	public void recordFreeThrowAttempt(boolean made) {
+		freeThrowsAttempted++;
+
+		if(made) {
+			freeThrowsMade++;
+		}
+	}
+
+	public void recordMissedShotFoulTrip() {
+		missedShotFoulTrips++;
 	}
 
 	public void recordOffensiveRebound() {

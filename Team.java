@@ -7,10 +7,25 @@ public class Team {
 	private double threePointPercentage;
 	private double turnoverProbability;
 	private double orebProbability;
+	private double freeThrowPercentage;
+	private double twoPointFoulProbability;
+	private double threePointFoulProbability;
 
 
 	public Team(String teamName, double twoPointPercentage, 
-				double threePointPercentage, double threePointTendency, double turnoverProbability, double orebProbability) {
+				double threePointPercentage, double threePointTendency,
+				 double turnoverProbability, double orebProbability) {
+
+		this(teamName, twoPointPercentage, threePointPercentage, 
+			threePointTendency, turnoverProbability, orebProbability,
+			0.0, 0.0, 0.0);
+	}
+
+	public Team(String teamName, double twoPointPercentage,
+            double threePointPercentage, double threePointTendency,
+            double turnoverProbability, double orebProbability,
+            double freeThrowPercentage, double twoPointFoulProbability,
+            double threePointFoulProbability) {
 		this.teamName = teamName;
 		this.boxScore = new BoxScore();
 		this.twoPointPercentage = twoPointPercentage;
@@ -18,11 +33,27 @@ public class Team {
 		this.threePointTendency = threePointTendency;
 		this.turnoverProbability = turnoverProbability;
 		this.orebProbability = orebProbability;
+		this.freeThrowPercentage = freeThrowPercentage;
+		this.twoPointFoulProbability = twoPointFoulProbability;
+		this.threePointFoulProbability = threePointFoulProbability;
 
-		boolean canMakeTwo = twoPointPercentage > 0 && threePointTendency < 1.0;
-		boolean canMakeThree = threePointPercentage > 0 && threePointTendency > 0;
+		boolean canUnfouledMakeTwo = twoPointPercentage > 0
+			 && threePointTendency < 1.0 && twoPointFoulProbability < 1.0;
 
-		if (!canMakeTwo && !canMakeThree && orebProbability >= 1.0 && turnoverProbability < 1.0) {
+		boolean canUnfouledMakeThree = threePointPercentage > 0 
+			&& threePointTendency > 0 && threePointFoulProbability < 1.0;
+
+		boolean canDrawTwoPointFoul = threePointTendency < 1.0
+ 	   		&& twoPointFoulProbability > 0;
+
+		boolean canDrawThreePointFoul = threePointTendency > 0
+			&& threePointFoulProbability > 0;
+
+		boolean canMakeFinalFreeThrow = freeThrowPercentage > 0
+			&& (canDrawTwoPointFoul || canDrawThreePointFoul);
+
+		if (!canUnfouledMakeTwo && !canUnfouledMakeThree && !canMakeFinalFreeThrow
+			&& orebProbability >= 1 && turnoverProbability < 1.0) {
 			throw new IllegalArgumentException(
 				"Invalid team configuration: infinite possession possible");
 		}
@@ -65,6 +96,34 @@ public class Team {
 
 	public double getThreePointTendency(){
 		return threePointTendency;
+	}
+
+	public double getFreeThrowPercentage() {
+		return freeThrowPercentage;
+	}
+
+	public double getGameFreeThrowPercentage() {
+		return boxScore.getFreeThrowPercentage();
+	}
+
+	public double getTwoPointFoulProbability() {
+		return twoPointFoulProbability;
+	}
+
+	public double getThreePointFoulProbability() {
+		return threePointFoulProbability;
+	}
+
+	public int getFreeThrowsMade() {
+		return boxScore.getFreeThrowsMade();
+	}
+
+	public int getFreeThrowsAttempted() {
+		return boxScore.getFreeThrowsAttempted();
+	}
+
+	public int getMissedShotFoulTrips() {
+		return boxScore.getMissedShotFoulTrips();
 	}
 
 	public int getFieldGoalsMade() {
@@ -125,5 +184,13 @@ public class Team {
 
 	public void recordOffensiveRebound() {
 		boxScore.recordOffensiveRebound();
+	}
+
+	public void recordFreeThrowAttempt(boolean made) {
+		boxScore.recordFreeThrowAttempt(made);
+	}
+
+	public void recordMissedShotFoulTrip() {
+		boxScore.recordMissedShotFoulTrip();
 	}
 } 
